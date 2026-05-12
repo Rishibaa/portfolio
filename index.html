@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rishiba Portfolio</title>
+
+  <!-- FONT AWESOME -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:black;
+      color:white;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      height:80px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:0 60px;
+      position:fixed;
+      top:0;
+      background:black;
+      z-index:1000;
+      border-bottom:2px solid #00ffee;
+      box-shadow:0 0 15px #00ffee;
+    }
+
+    nav h1{
+      color:#00ffee;
+      font-size:42px;
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:40px;
+    }
+
+    nav ul li a{
+      color:white;
+      text-decoration:none;
+      font-size:20px;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#00ffee;
+    }
+
+    /* SECTION */
+
+    section{
+      min-height:100vh;
+      padding:120px 10%;
+    }
+
+    .title{
+      text-align:center;
+      color:#00ffee;
+      font-size:55px;
+      margin-bottom:60px;
+    }
+
+    /* HOME */
+
+    .home{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:50px;
+    }
+
+    .home-text h2{
+      font-size:55px;
+      margin-bottom:20px;
+    }
+
+    .home-text h3{
+      color:#00ffee;
+      font-size:30px;
+      margin-bottom:20px;
+    }
+
+    .home-text p{
+      line-height:1.8;
+      font-size:20px;
+      margin-bottom:25px;
+    }
+
+    .btn{
+      padding:14px 30px;
+      border:none;
+      background:#00ffee;
+      color:black;
+      font-size:18px;
+      border-radius:30px;
+      cursor:pointer;
+      font-weight:bold;
+      transition:0.3s;
+      text-decoration:none;
+      display:inline-block;
+    }
+
+    .btn:hover{
+      box-shadow:0 0 20px #00ffee;
+      transform:scale(1.05);
+    }
+
+    .home-img img{
+      width:350px;
+      border-radius:20px;
+      border:3px solid #00ffee;
+      box-shadow:0 0 25px #00ffee;
+    }
+
+    /* ABOUT */
+
+    .about-container{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:60px;
+    }
+
+    .about-text{
+      width:60%;
+    }
+
+    .about-text h2{
+      color:#00ffee;
+      font-size:50px;
+      margin-bottom:25px;
+    }
+
+    .about-text p{
+      font-size:20px;
+      line-height:2;
+    }
+
+    .about-img img{
+      width:320px;
+      border-radius:20px;
+      border:3px solid #00ffee;
+      box-shadow:0 0 25px #00ffee;
+    }
+
+    /* SKILLS */
+
+    .skills-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+      gap:30px;
+    }
+
+    .skill-box{
+      border:2px solid #00ffee;
+      padding:35px;
+      border-radius:20px;
+      transition:0.3s;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-10px);
+      box-shadow:0 0 20px #00ffee;
+    }
+
+    .skill-box h3{
+      color:#00ffee;
+      font-size:35px;
+      margin-bottom:25px;
+    }
+
+    .skill-tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .skill-tags span{
+      border:2px solid #00ffee;
+      padding:10px 20px;
+      border-radius:30px;
+      font-size:18px;
+    }
+
+    /* PROJECTS */
+
+    .project-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:40px;
+    }
+
+    .project-card{
+      background:#111;
+      border-radius:20px;
+      overflow:hidden;
+      transition:0.3s;
+      border:2px solid transparent;
+    }
+
+    .project-card:hover{
+      transform:translateY(-10px);
+      border:2px solid #00ffee;
+      box-shadow:0 0 20px #00ffee;
+    }
+
+    .project-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .project-content{
+      padding:25px;
+    }
+
+    .project-content h3{
+      color:#00ffee;
+      font-size:30px;
+      margin-bottom:15px;
+    }
+
+    .project-content p{
+      font-size:18px;
+      line-height:1.7;
+    }
+
+    /* EDUCATION */
+
+    .education-box{
+      border-left:4px solid #00ffee;
+      padding-left:30px;
+      margin-bottom:40px;
+    }
+
+    .education-box h3{
+      color:#00ffee;
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .education-box p{
+      font-size:20px;
+      line-height:1.8;
+    }
+
+    /* CONTACT */
+
+    .contact{
+      text-align:center;
+    }
+
+    .contact h2{
+      color:#00ffee;
+      font-size:55px;
+      margin-bottom:40px;
+    }
+
+    .contact p{
+      font-size:22px;
+      margin:15px 0;
+    }
+
+    .social-icons{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:30px;
+    }
+
+    .social-icons a{
+      width:60px;
+      height:60px;
+      border:2px solid #00ffee;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#00ffee;
+      font-size:28px;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .social-icons a:hover{
+      background:#00ffee;
+      color:black;
+      box-shadow:0 0 20px #00ffee;
+    }
+
+    /* FOOTER */
+
+    footer{
+      text-align:center;
+      padding:20px;
+      border-top:2px solid #00ffee;
+      margin-top:40px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:900px){
+
+      nav{
+        padding:0 20px;
+      }
+
+      nav h1{
+        font-size:30px;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+      nav ul li a{
+        font-size:16px;
+      }
+
+      .home,
+      .about-container{
+        flex-direction:column;
+        text-align:center;
+      }
+
+      .about-text{
+        width:100%;
+      }
+
+      .home-text h2{
+        font-size:40px;
+      }
+
+      .title{
+        font-size:40px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+    <h1>Rishiba K</h1>
+
+    <ul>
+      <li><a href="#home">Profile</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Reach Me</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+
+  <section id="home" class="home">
+
+    <div class="home-text">
+      <h2>Hi, I'm Rishiba</h2>
+
+      <h3>Data Science Student</h3>
+
+      <p>
+        Passionate about Data Science, Machine Learning,
+        Python Programming and Data Analytics.
+        Skilled in Python, Pandas, Scikit-learn and visualization tools.
+      </p>
+
+      <a href="#" class="btn">Download Resume</a>
+    </div>
+
+    <div class="home-img">
+      <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=900&auto=format&fit=crop" alt="">
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <div class="about-container">
+
+      <div class="about-text">
+
+        <h2>ABOUT ME</h2>
+
+        <p>
+          Hi, I'm Rishiba, a second-year Data Science student at
+          Bharathiyar University with a passion for building intelligent systems
+          that make real difference. Skilled in Python, Pandas,
+          Scikit-learn and data visualization tools.
+          I enjoy transforming complex data into meaningful insights.
+          Beyond academics, I'm an active member of Peace In,
+          a community initiative focused on positive social impact.
+        </p>
+
+      </div>
+
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=900&auto=format&fit=crop" alt="">
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- SKILLS -->
+
+  <section id="skills">
+
+    <h1 class="title">SKILLS</h1>
+
+    <div class="skills-container">
+
+      <div class="skill-box">
+        <h3>Programming</h3>
+
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>R Programming</span>
+          <span>MySQL</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Tools</h3>
+
+        <div class="skill-tags">
+          <span>Pandas</span>
+          <span>Scikit-learn</span>
+          <span>Mongo DB</span>
+        </div>
+      </div>
+
+      <div class="skill-box">
+        <h3>Soft Skills</h3>
+
+        <div class="skill-tags">
+          <span>Communication</span>
+          <span>Teamwork</span>
+          <span>Digital Marketing</span>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section id="projects">
+
+    <h1 class="title">PROJECTS</h1>
+
+    <div class="project-container">
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <div class="project-content">
+          <h3>Blood Bank Form</h3>
+
+          <p>
+            A blood donation management system created using
+            HTML, CSS and Python for storing donor details.
+          </p>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1000&auto=format&fit=crop" alt="">
+
+        <div class="project-content">
+          <h3>Movie Recommendation System</h3>
+
+          <p>
+            A recommendation system developed using Python and
+            Machine Learning techniques to suggest movies.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- EDUCATION -->
+
+  <section id="education">
+
+    <h1 class="title">EDUCATION</h1>
+
+    <div class="education-box">
+      <h3>Providence College, Coonoor (2024 - 2027)</h3>
+
+      <p>Bachelor of Data Science - 85%</p>
+    </div>
+
+    <div class="education-box">
+      <h3>Sathya Sai Matric Higher Secondary School (2010 - 2024)</h3>
+
+      <p>Higher Secondary Education - 70%</p>
+    </div>
+
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact" class="contact">
+
+    <h2>CONTACT ME</h2>
+
+    <p>Email: rishichithu04@gmail.com</p>
+
+    <p>Phone: 9025129661</p>
+
+    <p>Location: Ooty</p>
+
+    <div class="social-icons">
+
+      <a href="#"><i class="fab fa-github"></i></a>
+
+      <a href="#"><i class="fab fa-linkedin"></i></a>
+
+      <a href="#"><i class="fas fa-envelope"></i></a>
+
+      <a href="#"><i class="fab fa-instagram"></i></a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    <p>© 2026 Rishiba. All Rights Reserved.</p>
+  </footer>
+
+</body>
+</html>
